@@ -3,21 +3,19 @@
 
 > A.I Disclosure:  Anthropic Claude was used for writing some of this README.md, all of the user manual and the unit tests, it also acted as code reviewer on occasion.  All functional code, control-plane, DSP and hardware support was written by me.  
 
-I name my projects using Roman names. 
-
 Frugi (meaning frugal, or perhaps better, honest) is a complete subtractive digital synthesiser for the STM32F411CEU6 "Black Pill" board. It has 8 voices, 2 oscillators per voice, a resonant multi-mode filter, envelopes, an LFO and a stereo chorus, and it is played and programmed over MIDI. Optional modules add a UI and EEPROM support for saving/recalling patches.
 
-Frugi is the example project for the article series **"Audio Doesn't Wait"**, an introduction to synth control-plane architecture. *(Link to follow on publication.)*
+Frugi is the example project for anarticle series **"Audio Doesn't Wait"**, an introduction to synth control-plane architecture. *(Link to follow on publication in future.)*
 
 - **Playing Frugi:** features, parameters, the MIDI implementation and the front panel are covered in the **[User Manual](docs/user-manual.md)**.
-- **How it works:** see the article series.
+- **How it works:** an underway but not yet complete or published article series.
 - **This README** covers building the hardware and firmware.
 
 ## About me
 
 I am an embedded engineer, approaching retirement after 40+ years commercial experience.  This is the first in a series of projects and articles/books which I hope to use to keep my mind busy and active once my commercial challenges end.
 
-I am also a trained musician with many years working in 1980s studios playing synthesiers and other keyboard instruments.  The vintage synths so loved today were just my tools of the trade then!
+I am also a trained musician with many years working in 1980s studios playing synthesiers and other keyboard instruments.  The vintage synths that we covet today were just my tools of the trade then!
 
 ---
 
@@ -49,7 +47,7 @@ Frugi was originally designed to be headless: played and programmed entirely ove
 | Rotary encoder with push switch, 4 push buttons | Navigation | full |
 
 | Function | Pins |
-|---|---|
+|---|---|the
 | I2S2 to the DAC: SCK, WS, SD | PB10, PB12, PB15 |
 | MIDI In (UART1 RX) | PA10 |
 | LEDs: strobe (heartbeat), fault | PB8, PB9 |
