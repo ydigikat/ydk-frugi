@@ -47,7 +47,7 @@ Frugi was originally designed to be headless: played and programmed entirely ove
 | Rotary encoder with push switch, 4 push buttons | Navigation | full |
 
 | Function | Pins |
-|---|---|the
+|---|---|
 | I2S2 to the DAC: SCK, WS, SD | PB10, PB12, PB15 |
 | MIDI In (UART1 RX) | PA10 |
 | LEDs: strobe (heartbeat), fault | PB8, PB9 |
