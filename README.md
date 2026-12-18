@@ -57,7 +57,7 @@ Frugi was originally designed to be headless: played and programmed entirely ove
 | Encoder A/B (TIM3) | PB4, PB5 *(full)* |
 | Buttons N, E, S, W, C | PB6, PB7, PB0, PB1, PB3 *(full)* |
 
-The full pin table, including the prototype's wire colours, is in [source/hardware/bsp/pinout.md](source/hardware/bsp/pinout.md). In a headless build the full-only pins are left unconfigured.
+The full pin table is also in [source/hardware/bsp/pinout.md](source/hardware/bsp/pinout.md). In a headless build the full-only pins are left unconfigured.
 
 > **TODO:** MIDI input schematic (optocoupler and resistor values), and a photo of the prototype.
 
