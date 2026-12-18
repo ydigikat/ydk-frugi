@@ -65,7 +65,7 @@ The full pin table is also in [source/hardware/bsp/pinout.md](source/hardware/bs
 
 ## Toolchain
 
-> I develop on Linux with VS Code. These notes assume you are past the "blinky" stage of STM32 development.
+> I develop on Linux with VS Code and do not provide any support for other OSs. The following build notes assume you are past the "blinky" stage of STM32 development.
 
 | Requirement | Notes |
 |---|---|
