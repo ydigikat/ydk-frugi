@@ -1,7 +1,7 @@
 
 # Frugi
 
-> A.I Disclosure:  Anthropic Claude was used for writing some of this README.md, all of the user manual and the unit tests, it also acted as code reviewer on occasion.  All functional code, control-plane, DSP and hardware support was written by me.  
+> A.I Disclosure:  Anthropic Claude was used for writing some of this README.md, all of the user manual and the unit tests, it also acted as code reviewer on occasion.  All functional code, control-plane, DSP and hardware support as well as the articles are written by me, a human, and the mistakes and ommissions are entirely my own. 
 
 Frugi (meaning frugal, or perhaps better, honest) is a complete subtractive digital synthesiser for the STM32F411CEU6 "Black Pill" board. It has 8 voices, 2 oscillators per voice, a resonant multi-mode filter, envelopes, an LFO and a stereo chorus, and it is played and programmed over MIDI. Optional modules add a UI and EEPROM support for saving/recalling patches.
 
