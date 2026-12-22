@@ -1,27 +1,23 @@
 
 # Frugi
 
-> A.I Disclosure:  Anthropic Claude was used for writing some of this README.md, all of the user manual and the unit tests, it also acted as code reviewer on occasion.  All functional code, control-plane, DSP and hardware support as well as the articles are written by me, a human, and the mistakes and ommissions are entirely my own. 
-
 Frugi (meaning frugal, or perhaps better, honest) is a complete subtractive digital synthesiser for the STM32F411CEU6 "Black Pill" board. It has 8 voices, 2 oscillators per voice, a resonant multi-mode filter, envelopes, an LFO and a stereo chorus, and it is played and programmed over MIDI. Optional modules add a UI and EEPROM support for saving/recalling patches.
 
-Frugi is the example project for anarticle series **"Audio Doesn't Wait"**, an introduction to synth control-plane architecture. *(Link to follow on publication in future.)*
+Frugi is the example project for my planned article series **"Audio Doesn't Wait"**, an introduction to synth control-plane architecture.  This series is still being written but I've elected to publish the repository since I cannot tell the future and the article series may never get finished.
 
-- **Playing Frugi:** features, parameters, the MIDI implementation and the front panel are covered in the **[User Manual](docs/user-manual.md)**.
-- **How it works:** an underway but not yet complete or published article series.
-- **This README** covers building the hardware and firmware.
+The features, parameters, and MIDI implementation are covered in the **[User Manual](docs/user-manual.md)**.  The user manual was written with assistance of AI.
+
+This README provides a brief guide to building the hardware and firmware.  A more detailed walkthrough of the tooling will be provided in the accompanying articles.  There is sufficient information for most developers, who are beyond the 'blinky' stage, to get going here.
 
 ## About me
 
 I am an embedded engineer, approaching retirement after 40+ years commercial experience.  This is the first in a series of projects and articles/books which I hope to use to keep my mind busy and active once my commercial challenges end.
 
-I am also a trained musician with many years working in 1980s studios playing synthesiers and other keyboard instruments.  The vintage synths that we covet today were just my tools of the trade then!
-
----
+I am also a trained musician with many years working in 1980s studios playing synthesiers and other keyboard instruments.  Frugi leans towards being musical rather than mathematically precise.  Playability matters more to me as a musician.
 
 ## Build variants
 
-There are two variants of the firmware, chosen at compile time:
+There are two variants of the synthesiser, a headless or a full build: 
 
 | | Headless | Full |
 |---|---|---|
@@ -30,9 +26,10 @@ There are two variants of the firmware, chosen at compile time:
 | Patch storage (EEPROM) | | ✓ |
 | Presets | `debug-headless`, `release-headless` | `debug`, `release` |
 
-Frugi was originally designed to be headless: played and programmed entirely over MIDI. The **headless** build is all you need to follow the articles, and it needs the least hardware.
+Frugi was originally intended to be entirely headless, played and programmed via MIDI. This **headless** build is all you need to follow the articles. 
 
----
+The **full** build adds a UI and patch storage,  this obviously requires additional hardware.
+
 
 ## Hardware
 
@@ -57,15 +54,17 @@ Frugi was originally designed to be headless: played and programmed entirely ove
 | Encoder A/B (TIM3) | PB4, PB5 *(full)* |
 | Buttons N, E, S, W, C | PB6, PB7, PB0, PB1, PB3 *(full)* |
 
-The full pin table is also in [source/hardware/bsp/pinout.md](source/hardware/bsp/pinout.md). In a headless build the full-only pins are left unconfigured.
+In a headless build the full-only pins are left unconfigured.
 
-> **TODO:** MIDI input schematic (optocoupler and resistor values), and a photo of the prototype.
-
----
 
 ## Toolchain
 
-> I develop on Linux with VS Code and do not provide any support for other OSs. The following build notes assume you are past the "blinky" stage of STM32 development.
+I work on Linux with Visual Studio Code as my IDE.  I also  use a SEGGER J-Link probe.  
+
+I have provided tasks and launchers for both J-Link and ST-Link. 
+
+Note that using the tracing capability (ENABLE_RRT) requires a J-Link probe.
+
 
 | Requirement | Notes |
 |---|---|
@@ -76,7 +75,6 @@ The full pin table is also in [source/hardware/bsp/pinout.md](source/hardware/bs
 
 The toolchain settings are in `cmake/stm_arm_clang.cmake` (cross-compiler) and `cmake/host_clang.cmake` (unit tests). Frugi uses the STM32 LL (low-level) drivers, which are included in `source/drivers`.
 
----
 
 ## Building
 
@@ -112,7 +110,7 @@ $PROG -c port=SWD   reset=SWrst -w $ELF -g     # ST-Link
 $PROG -c port=JLink reset=SWrst -w $ELF -g     # J-Link
 ```
 
-In VS Code, the **Flash** task does this for the active preset (configured for J-Link).
+In VS Code, the **Flash-JLink** or **Flash-STLink** task does this.
 
 ### Unit tests
 
@@ -127,8 +125,6 @@ ctest --test-dir build/test --output-on-failure
 ### VS Code
 
 The project includes VS Code tasks for configuring, building, flashing and running the tests, and launch configurations for debugging. All of them follow the active CMake preset. `.vscode/extensions.json` lists the recommended extensions. With those installed, the VS Code tasks are the simplest way to work with the project.
-
----
 
 ## Build options
 
@@ -149,9 +145,8 @@ The following compile definitions are set in `source/CMakeLists.txt` (`DEFS_APP`
 | `FILTER_DRIVE` | on | Filter saturation stage |
 | `TRACE_*` | off | Per-module RTT traces (`TRACE_AUDIO`, `TRACE_MIDI`, `TRACE_KEYS`, `TRACE_ASSIGN`, `TRACE_VOICE` …) |
 
-Traces can be expensive, especially when they log floats inside a tight loop, so only enable the ones you need. In a host build, defining `TRACE_TO_STDOUT` sends the same traces to `printf`, so the voice-management layers can be followed on a PC.
+Traces can incurr a significant performance overhead, especially so if they log floats inside a tight loop, so only enable the ones you need. In the host build, defining `TRACE_TO_STDOUT` sends the traces to `printf`, to allow tracing of host code unit tests.
 
----
 
 ## Repository layout
 
@@ -170,17 +165,18 @@ Traces can be expensive, especially when they log floats inside a tight loop, so
 | `source/test` | Unity unit tests (run on the host) |
 | `cmake` | Toolchain files |
 
----
 
 ## Licences
 
 Frugi's source code is released under the MIT licence (see `LICENSE`).
 
-The display font table, `source/app/ui/font/font_ui.c`, is rasterised from one of two fonts. Each font has its own folder under `source/app/ui/font/`, containing its source TTF and licence. Both are distributed under the SIL Open Font License 1.1:
+The display font, `source/app/ui/font/font_ui.c`, is created by rasterising the `jetbrains_mono` font file, located together with licensing information in the `jetbrains_mono` sub-folder.
 
 | Folder | Font | Copyright |
 | --- | --- | --- |
 | `jetbrains_mono/` | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), drawn at Light (300) weight; the current display font | 2020 The JetBrains Mono Project Authors |
-| `noto_sans_mono/` | [Noto Sans Mono](https://github.com/notofonts/latin-greek-cyrillic) Regular | 2015 Google LLC |
+|
 
-To regenerate `font_ui.c/h` from a font, run the `make_font.py` in its folder (this needs Pillow and fontTools). The header of `font_ui.c` names the font in use and its licence file.
+To regenerate `font_ui.c/h` from a font, run the `make_font.py` in the font folder (this needs Pillow and fontTools). 
+
+Only one font is used troughout the UI.  You can replace the font with one of your own choice.
