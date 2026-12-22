@@ -60,7 +60,7 @@ static float (*env_transforms[])(float level, float sustain) = {
  * This is Nigel Redmon's 'analogue style' algorithm.
  *
  * The time constant overshoot (tco) values ensure that the envelope
- * segments (which would be asymtoptic) will overshoot the 0
+ * segments (which would be asymtoptic) will overshoot their target value
  * value indicating their end.
  */
 void env_init(struct env *env) {
